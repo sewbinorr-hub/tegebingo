@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 160 70% 8%;
+    --foreground: 45 30% 95%;
+
+    --card: 160 60% 12%;
+    --card-foreground: 45 30% 95%;
+
+    --popover: 160 60% 12%;
+    --popover-foreground: 45 30% 95%;
+
+    --primary: 45 70% 55%;
+    --primary-foreground: 160 70% 8%;
+
+    --secondary: 160 50% 18%;
+    --secondary-foreground: 45 30% 95%;
+
+    --muted: 160 40% 15%;
+    --muted-foreground: 160 20% 60%;
+
+    --accent: 0 75% 55%;
+    --accent-foreground: 45 30% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 160 40% 20%;
+    --input: 160 40% 20%;
+    --ring: 45 70% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom casino tokens */
+    --gold: 45 70% 55%;
+    --gold-light: 45 80% 70%;
+    --gold-dark: 45 60% 40%;
+    --emerald: 160 70% 25%;
+    --emerald-dark: 160 70% 8%;
+    --cream: 45 30% 95%;
+    --bingo-cell: 45 50% 92%;
+    --bingo-daubed: 0 75% 55%;
+    --bingo-free: 45 70% 55%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(45 80% 70%), hsl(45 70% 55%), hsl(45 60% 40%));
+    --gradient-emerald: linear-gradient(180deg, hsl(160 60% 20%), hsl(160 70% 8%));
+    --gradient-card: linear-gradient(145deg, hsl(160 55% 15%), hsl(160 60% 10%));
+
+    /* Shadows */
+    --shadow-gold: 0 0 30px hsl(45 70% 55% / 0.3);
+    --shadow-glow: 0 0 60px hsl(45 70% 55% / 0.2);
+    --shadow-card: 0 20px 40px hsl(160 70% 5% / 0.5);
+
+    /* Fonts */
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+  }
+
+  .dark {
+    --background: 160 70% 8%;
+    --foreground: 45 30% 95%;
+    --card: 160 60% 12%;
+    --card-foreground: 45 30% 95%;
+    --popover: 160 60% 12%;
+    --popover-foreground: 45 30% 95%;
+    --primary: 45 70% 55%;
+    --primary-foreground: 160 70% 8%;
+    --secondary: 160 50% 18%;
+    --secondary-foreground: 45 30% 95%;
+    --muted: 160 40% 15%;
+    --muted-foreground: 160 20% 60%;
+    --accent: 0 75% 55%;
+    --accent-foreground: 45 30% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 160 40% 20%;
+    --input: 160 40% 20%;
+    --ring: 45 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    background: var(--gradient-emerald);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer components {
+  .bingo-title {
+    @apply text-6xl md:text-8xl font-bold tracking-wider;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 4px 8px hsl(45 70% 55% / 0.3));
+  }
+
+  .bingo-cell {
+    @apply relative flex items-center justify-center font-bold text-lg md:text-2xl;
+    @apply transition-all duration-300 cursor-pointer;
+    @apply border-2 border-border/50;
+    background: hsl(var(--bingo-cell));
+    color: hsl(var(--emerald-dark));
+  }
+
+  .bingo-cell:hover:not(.daubed):not(.free) {
+    @apply scale-105;
+    box-shadow: var(--shadow-gold);
+  }
+
+  .bingo-cell.daubed {
+    background: hsl(var(--bingo-daubed));
+    color: hsl(var(--cream));
+    @apply scale-95;
+    animation: daub 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .bingo-cell.free {
+    background: var(--gradient-gold);
+    color: hsl(var(--emerald-dark));
+    font-family: var(--font-display);
+    @apply text-sm md:text-lg;
+  }
+
+  .bingo-header {
+    @apply flex items-center justify-center font-bold text-2xl md:text-4xl;
+    font-family: var(--font-display);
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .ball {
+    @apply rounded-full flex items-center justify-center font-bold;
+    @apply shadow-lg transition-all duration-300;
+    font-family: var(--font-display);
+  }
+
+  .ball-current {
+    @apply w-24 h-24 md:w-32 md:h-32 text-3xl md:text-5xl;
+    background: var(--gradient-gold);
+    color: hsl(var(--emerald-dark));
+    box-shadow: var(--shadow-gold);
+    animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .ball-called {
+    @apply w-10 h-10 md:w-12 md:h-12 text-sm md:text-lg;
+    background: hsl(var(--secondary));
+    color: hsl(var(--foreground));
+  }
+
+  .game-card {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    @apply rounded-2xl border border-border/30 p-4 md:p-6;
+  }
+
+  .btn-casino {
+    @apply font-bold uppercase tracking-wider px-8 py-4 rounded-xl;
+    @apply transition-all duration-300;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    background: var(--gradient-gold);
+    color: hsl(var(--emerald-dark));
+    box-shadow: var(--shadow-gold);
+  }
+
+  .btn-casino:hover {
+    @apply scale-105;
+    box-shadow: 0 0 40px hsl(45 70% 55% / 0.5);
+  }
+
+  .btn-casino:active {
+    @apply scale-95;
+  }
+}
+
+@keyframes daub {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(45 70% 55% / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(45 70% 55% / 0.6);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
